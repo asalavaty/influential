@@ -3,6 +3,13 @@ influential
 
 <!-- NEWS.md is generated from NEWS.Rmd. Please edit that file -->
 
+# influential 2.3.3.9000 (Developmental version)
+
+- Add influential protocol citation to the CITATION and README files.
+
+- Replace the vulnerable PCA code in the `exir` function with explicit
+  argument handling, validation and fallback.
+
 # influential 2.3.3
 
 - Bundled apps work with current Shiny and igraph
