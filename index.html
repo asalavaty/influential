@@ -201,15 +201,13 @@ Your star helps other researchers discover and use influential.
 <h3 id="integrated-value-of-influence-ivi">Integrated Value of Influence (IVI)<a class="anchor" aria-label="anchor" href="#integrated-value-of-influence-ivi"></a>
 </h3>
 <p>IVI integrates complementary <strong>local, semi-local, and global</strong> centrality dimensions to identify influential nodes within a network.</p>
-<p>For the methodological details, see:</p>
-<p><a href="https://doi.org/10.1016/j.patter.2020.100052" class="external-link"><strong>Integrated Value of Influence: An Integrative Method for the Identification of the Most Influential Nodes within Networks</strong></a></p>
+<p>For the original IVI methodology, see the <a href="https://doi.org/10.1016/j.patter.2020.100052" class="external-link">IVI publication</a>. For practical implementation and its application through influential, see the <a href="https://doi.org/10.1016/j.xpro.2026.105005" class="external-link">package protocol</a>.</p>
 </div>
 <div class="section level3">
 <h3 id="experimental-data-based-integrative-ranking-exir">Experimental data-based Integrative Ranking (ExIR)<a class="anchor" aria-label="anchor" href="#experimental-data-based-integrative-ranking-exir"></a>
 </h3>
 <p>ExIR prioritizes candidate features directly from experimental omics data by integrating multiple levels of evidence with network reconstruction and influence ranking. Depending on the input data and analysis settings, ExIR can identify <strong>drivers, biomarkers, DE-mediators, and nonDE-mediators</strong>.</p>
-<p>For the methodological details, see:</p>
-<p><a href="https://doi.org/10.1016/j.isci.2026.116303" class="external-link"><strong>ExIR enables prioritizing driver and biomarker genes from omics data in a reference free manner</strong></a></p>
+<p>For the original ExIR methodology, see the <a href="https://doi.org/10.1016/j.isci.2026.116303" class="external-link">ExIR publication</a>. For practical implementation and its application through influential, see the <a href="https://doi.org/10.1016/j.xpro.2026.105005" class="external-link">package protocol</a>.</p>
 </div>
 </div>
 <div class="section level2">
@@ -246,18 +244,41 @@ Your star helps other researchers discover and use influential.
 <h2 id="how-to-cite-influential">How to cite <code>influential</code>
 <a class="anchor" aria-label="anchor" href="#how-to-cite-influential"></a>
 </h2>
-<p>If you use <code>influential</code>, please cite the publication associated with the method(s) used in your analysis.</p>
-<p>For the <strong>Experimental data-based Integrative Ranking (ExIR)</strong> model:</p>
+<p>If you use <code>influential</code> in your research, please cite the protocol publication describing the package, its methodology, and its applications.</p>
+<p>Depending on the functionality used in your analysis, additional method-specific citations are required:</p>
 <ul>
-<li>Salavaty A, Douek AM, Kaslin J, Ramialison M, Currie PD. ExIR enables prioritizing driver and biomarker genes from omics data in a reference free manner. <em>iScience</em>. 2026.06.19. <a href="https://doi.org/10.1016/j.isci.2026.116303" class="external-link">Read online</a>.</li>
+<li>
+<strong>If you use IVI:</strong> Cite the original IVI publication and the <code>influential</code> protocol paper.</li>
+<li>
+<strong>If you use ExIR:</strong> Cite the original ExIR publication and the <code>influential</code> protocol paper.</li>
+<li>
+<strong>If you use both IVI and ExIR:</strong> Cite all three publications.</li>
+<li>
+<strong>If you use any other functionality of the package:</strong> Cite the protocol paper.</li>
 </ul>
-<p>For the <strong>Integrated Value of Influence (IVI)</strong> and network influence analysis:</p>
-<ul>
-<li>Salavaty A, Ramialison M, Currie PD. Integrated Value of Influence: An Integrative Method for the Identification of the Most Influential Nodes within Networks. <em>Patterns</em>. 2020.08.14. <a href="https://doi.org/10.1016/j.patter.2020.100052" class="external-link">Read online</a>.</li>
-</ul>
+<div class="section level3">
+<h3 id="general-protocol-paper-please-cite-for-any-use-of-influential">General protocol paper (please cite for any use of <code>influential</code>)<a class="anchor" aria-label="anchor" href="#general-protocol-paper-please-cite-for-any-use-of-influential"></a>
+</h3>
+<p>Salavaty A, Dowe DL, Ramialison M, Currie PD. Protocol for network influence analysis and omics feature prioritization using the influential R and Python ecosystem. <em>STAR Protocols</em>. 2026;7(4):105005.</p>
+<p><a href="https://doi.org/10.1016/j.xpro.2026.105005" class="external-link">Read online</a></p>
+</div>
+<div class="section level3">
+<h3 id="integrated-value-of-influence-ivi-1">Integrated Value of Influence (IVI)<a class="anchor" aria-label="anchor" href="#integrated-value-of-influence-ivi-1"></a>
+</h3>
+<p>If you use IVI for network influence analysis, please additionally cite:</p>
+<p>Salavaty A, Ramialison M, Currie PD. Integrated Value of Influence: An Integrative Method for the Identification of the Most Influential Nodes within Networks. <em>Patterns</em>. 2020.</p>
+<p><a href="https://doi.org/10.1016/j.patter.2020.100052" class="external-link">Read online</a></p>
+</div>
+<div class="section level3">
+<h3 id="experimental-data-based-integrative-ranking-exir-1">Experimental data-based Integrative Ranking (ExIR)<a class="anchor" aria-label="anchor" href="#experimental-data-based-integrative-ranking-exir-1"></a>
+</h3>
+<p>If you use ExIR for experimental data-based feature prioritization, please additionally cite:</p>
+<p>Salavaty A, Douek AM, Kaslin J, Ramialison M, Currie PD. ExIR enables prioritizing driver and biomarker genes from omics data in a reference free manner. <em>iScience</em>. 2026.</p>
+<p><a href="https://doi.org/10.1016/j.isci.2026.116303" class="external-link">Read online</a></p>
 <p>Package citation information is also available from R:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"influential"</span><span class="op">)</span></span></code></pre></div>
+</div>
 </div>
 <div class="section level2">
 <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a>
