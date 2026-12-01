@@ -1357,18 +1357,151 @@ exir <- function(Desired_list = NULL,
   
   #5 Unsupervised machine learning (PCA)
   
-  Exptl_data.for.PCA.index <- stats::na.omit(base::match(base::rownames(rf.diff.exptl.pvalue),
-                                                         base::colnames(Exptl_data)))
-  temp.Exptl_data.for.PCA <- Exptl_data[,Exptl_data.for.PCA.index]
+  Exptl_data.for.PCA.index <- stats::na.omit(
+    base::match(
+      base::rownames(rf.diff.exptl.pvalue),
+      base::colnames(Exptl_data)
+    )
+  )
+  
+  temp.Exptl_data.for.PCA <- Exptl_data[
+    ,
+    Exptl_data.for.PCA.index,
+    drop = FALSE
+  ]
+  
+  temp.Exptl_data.for.PCA.matrix <- base::as.matrix(
+    temp.Exptl_data.for.PCA
+  )
+  
+  # Validate the PCA input matrix.
+  if (
+    base::nrow(temp.Exptl_data.for.PCA.matrix) < 2L ||
+    base::ncol(temp.Exptl_data.for.PCA.matrix) < 2L
+  ) {
+    stop(
+      "ExIR PCA requires at least two samples/cells and two selected features.",
+      call. = FALSE
+    )
+  }
+  
+  if (
+    !base::is.numeric(temp.Exptl_data.for.PCA.matrix) ||
+    any(!base::is.finite(temp.Exptl_data.for.PCA.matrix))
+  ) {
+    stop(
+      paste0(
+        "ExIR PCA requires a numeric matrix containing only finite values. ",
+        "Please check the selected experimental-data features for ",
+        "non-numeric values, NA, NaN, or Inf."
+      ),
+      call. = FALSE
+    )
+  }
   
   set.seed(seed)
-  temp.PCA <- irlba::prcomp_irlba(
-    as.matrix(temp.Exptl_data.for.PCA),
-    n = 1,
-    center = TRUE,
-    scale. = FALSE
+  
+  temp.PCA.rotation <- tryCatch(
+    {
+      
+      # Explicitly disable scaling and shifting to avoid the
+      # NULL-argument compatibility problem in irlba 2.4.1.
+      #
+      # center = colMeans() reproduces center = TRUE in
+      # prcomp_irlba(), while irlba() returns the right
+      # singular vectors needed for the PCA rotation.
+      
+      irlba::irlba(
+        A = temp.Exptl_data.for.PCA.matrix,
+        nv = 1L,
+        nu = 1L,
+        center = base::colMeans(
+          temp.Exptl_data.for.PCA.matrix
+        ),
+        scale = FALSE,
+        shift = FALSE
+      )$v
+      
+    },
+    
+    error = function(e) {
+      
+      pca_error <- conditionMessage(e)
+      
+      # Fallback only for the identified irlba NULL-argument error.
+      if (
+        grepl(
+          "LENGTH or similar applied to NULL object",
+          pca_error,
+          fixed = TRUE
+        )
+      ) {
+        
+        warning(
+          paste0(
+            "The installed irlba version encountered a NULL-argument ",
+            "compatibility error. ExIR is falling back to stats::prcomp() ",
+            "for this PCA step. This fallback may be slower and use ",
+            "more memory."
+          ),
+          call. = FALSE
+        )
+        
+        pca_fallback <- tryCatch(
+          stats::prcomp(
+            x = temp.Exptl_data.for.PCA.matrix,
+            center = TRUE,
+            scale. = FALSE,
+            rank. = 1L
+          ),
+          
+          error = function(fallback_error) {
+            
+            stop(
+              paste0(
+                "ExIR PCA failed in both irlba::irlba() and ",
+                "the stats::prcomp() fallback.\n",
+                "irlba error: ", pca_error, "\n",
+                "stats::prcomp error: ",
+                conditionMessage(fallback_error)
+              ),
+              call. = FALSE
+            )
+            
+          }
+        )
+        
+        pca_fallback$rotation
+        
+      } else {
+        
+        stop(
+          paste0(
+            "ExIR PCA failed while computing the first principal ",
+            "component with irlba::irlba().\n",
+            "Input matrix dimensions: ",
+            base::nrow(temp.Exptl_data.for.PCA.matrix),
+            " samples/cells x ",
+            base::ncol(temp.Exptl_data.for.PCA.matrix),
+            " features.\n",
+            "R version: ",
+            as.character(base::getRversion()),
+            "; irlba version: ",
+            as.character(utils::packageVersion("irlba")),
+            ".\n",
+            "Original error: ",
+            pca_error
+          ),
+          call. = FALSE
+        )
+        
+      }
+      
+    }
   )
-  temp.PCA.r <- base::abs(temp.PCA$rotation[,1])
+  
+  temp.PCA.r <- base::abs(temp.PCA.rotation[, 1L])
+  
   names(temp.PCA.r) <- colnames(temp.Exptl_data.for.PCA)
   
   #range normalize the rotation values
